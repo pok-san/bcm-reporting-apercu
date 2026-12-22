@@ -73,7 +73,8 @@ const MENU = [
   [ico('instagram') + 'Instagram', [['instagram-semaine', 'Récap semaine'], ['instagram', 'Bibliothèque']]],
   [ico('tiktok') + 'TikTok', [['tiktok-semaine', 'Récap semaine'], ['tiktok', 'Bibliothèque']]],
   [ico('facebook') + 'Facebook', [['facebook-semaine', 'Récap semaine'], ['facebook', 'Bibliothèque']]],
-  ['x-semaine', ico('x') + 'X']
+  ['x-semaine', ico('x') + 'X'],
+  ['lou-ana', 'Lou-Ana']
 ];
 function renderNav(page) {
   const link = ([id, label, cls]) => '<a href="#' + id + '"' + (cls ? ' class="' + cls + '"' : '') + (id === page ? ' aria-current="page"' : '') + '>' + label + '</a>';
@@ -254,6 +255,21 @@ function library(net) {
 }
 addEventListener('claude:export', e => { if (LIB.rows && $('#lib-cards')) e.detail.setRows('#lib-cards', LIB.rows); });
 
+/* ---------- Zoom : les contenus avec Lou-Ana (hors semaine) ---------- */
+function zoom() {
+  const maxShares = Math.max(...posts('instagram').map(p => p.shares));
+  main.innerHTML = hero('BCM Citoyen · zoom', 'Lou-Ana ', 'à l’écran', 'Lou-Ana Decayeux, chargée événementiel et RSE du club, prend la parole dans deux vidéos du BCM.', [D.zoom.length + ' vidéos', 'Instagram et Facebook']) +
+    freshness('Relevé public · 22/12/2026', 'Ces vidéos datent d’avant la semaine du 14 au 20 décembre : elles ne comptent pas dans les totaux du reporting.') +
+    section('Les vidéos', '<div class="zoom">' + D.zoom.map(p => '<article class="fiche">' +
+      '<figure class="shot"><img src="img/posts/' + p.id + '.jpg" alt="Lou-Ana Decayeux dans la vidéo : ' + esc(p.title) + '"><figcaption>' + ico(p.net) + N[p.net].label + ' · ' + dShort(p.date) + '</figcaption></figure>' +
+      '<div><span class="chip" data-format="' + p.format + '">' + p.format + '</span> <span class="chip" data-format="Photo">' + p.length + '</span><h2>' + esc(p.title) + '</h2><small>' + dLong(p.date) + '</small><p>' + esc(p.text) + '</p>' +
+      '<div class="metrics">' + p.metrics.map(([l, v]) => '<div><b>' + (v === null ? '–' : count(v)) + '</b><span>' + l + '</span></div>').join('') + '</div>' +
+      '<div class="zoom-com"><h3>Commentaires</h3><p>' + esc(p.comments) + '</p>' + (p.more ? '<p class="muted">' + esc(p.more) + '</p>' : '') + '</div>' +
+      '<a class="ext" href="' + esc(p.url) + '" target="_blank" rel="noopener">Voir la publication ↗</a></div></article>').join('') + '</div>', 'avec Lou-Ana') +
+    section('À retenir', '<div class="takeaways"><article><strong>39</strong><h3>partages pour Handirect</h3><p>Le post le plus partagé de la semaine du 14 au 20 décembre en compte ' + maxShares + '. Ce sujet se partage plus qu’il ne se commente.</p></article>' +
+      '<article><strong>0</strong><h3>commentaire sur Instagram</h3><p>Finir la vidéo sur une question, par exemple « quelle action voulez-vous voir près de chez vous ? », donnerait une raison de répondre.</p></article></div>');
+}
+
 /* ---------- Fiches en popup ---------- */
 const close = '<button type="button" data-close aria-label="Fermer">✕</button>';
 function openPost(net, id) {
@@ -321,7 +337,7 @@ const chunk = 'Gravelines <i>●</i> Dunkerque <i>●</i> Betclic Élite <i>●<
 $('footer').insertAdjacentHTML('beforeend', '<div class="fx-ticker" aria-hidden="true"><span>' + chunk + '</span><span>' + chunk + '</span></div>');
 
 /* ---------- Routeur ---------- */
-const views = {reseaux, 'x-semaine': () => weekly('x')};
+const views = {reseaux, 'lou-ana': zoom, 'x-semaine': () => weekly('x')};
 ['instagram', 'tiktok', 'facebook'].forEach(net => { views[net + '-semaine'] = () => weekly(net); views[net] = () => library(net); });
 let active = '';
 function route() {

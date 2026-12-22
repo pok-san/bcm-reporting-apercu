@@ -85,6 +85,7 @@ nav a.out[aria-current]{background:var(--creme);color:#170800;box-shadow:none}
 .nav-dropdown a{justify-content:flex-start}
 .nav-group:not([open])>.nav-dropdown{display:none}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:1439px){.top small{display:none}nav a,.nav-group>summary{padding-inline:.8rem;letter-spacing:.07em}}
 @media(max-width:1060px){header{align-items:flex-start;flex-direction:column;padding-top:.45rem;padding-bottom:.45rem}.top{width:100%}nav{width:100%}}
 @media(max-width:680px){.nav-group{position:static}.nav-dropdown{left:.3rem;right:.3rem;min-width:0}nav a,.nav-group>summary{font-size:.7rem;padding:.45rem .6rem;min-height:2.6rem}.top small{display:none}}
 
@@ -421,3 +422,11 @@ nav .ico{width:1.4em;height:1.4em}
 .top5 .top-line>span:first-child{font-size:0}.top5 .cover .top-line .ico{width:1rem;height:1rem;font-size:1rem}
 .top5 .card-note{flex-wrap:wrap}
 @media(max-width:680px){.day .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar button small{font-size:0;padding:.2rem .5rem}.calendar button small strong{font-size:.8rem}}
+
+/* Zoom Lou-Ana */
+.zoom{display:grid;gap:1.1rem}
+.zoom .fiche{background:var(--carte);border:1px solid var(--filet);border-radius:var(--r-big)}
+.zoom .fiche .metrics div{background:var(--nuit)}
+.zoom-com{border-top:1px solid var(--filet);margin:0 0 1rem;padding-top:.9rem}
+.zoom-com h3{margin:0 0 .3rem}
+.zoom-com p{margin:0 0 .3rem}

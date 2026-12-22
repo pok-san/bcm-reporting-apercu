@@ -75,3 +75,22 @@ window.BCM = {
     }
   }
 };
+
+/* Zoom hors semaine : contenus où Lou-Ana Decayeux prend la parole, relevés le 22/12/2026.
+   Jamais comptés dans les totaux du 14 au 20 décembre. shares = republications + envois, comme pour la semaine. */
+window.BCM.zoom = [
+  { id: 'Dgps7qdxjFJ', net: 'instagram', format: 'Reel', date: '2026-12-07', length: '1 min 30',
+    title: 'Dans les coulisses de Handirect du Stade',
+    text: 'Lou-Ana ouvre le reel et présente l’événement organisé par la Ville de Dunkerque, avec Louka Letailleur et LJ Thorpe.',
+    metrics: [['Likes', 266], ['Commentaires', 0], ['Partages', 39]],
+    comments: 'Aucun commentaire sur Instagram au 22/12.',
+    more: 'Même vidéo sur Facebook : 2 500 vues et 36 réactions, aucun commentaire visible sans connexion.',
+    url: 'https://www.instagram.com/p/Dgps7qdxjFJ/' },
+  { id: 'fb-citoyen', net: 'facebook', format: 'Vidéo', date: '2026-10-21', length: '1 min 53',
+    title: 'BCM Citoyen : notre engagement va bien au-delà du parquet',
+    text: 'Lou-Ana est le fil rouge de la vidéo : elle présente le programme RSE du club et ses quatre piliers, aux côtés de Jean-Christophe Prat et de Sandrine Bodiot (AÉSIO mutuelle).',
+    metrics: [['Vues', 2600], ['Réactions', 26], ['Commentaires', null]],
+    comments: 'Aucun commentaire visible sans connexion au 22/12.',
+    more: '',
+    url: 'https://www.facebook.com/BCMbasket/videos/1419275303711204/' }
+];

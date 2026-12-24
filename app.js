@@ -29,7 +29,8 @@ const median = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x
 const eng = (net, p) => net === 'tiktok' ? inter(p) / p.views * 100 : inter(p) / N[net].followers * 100;
 const dayOf = p => p.date.slice(0, 10);
 const posts = (net, ds) => ds ? N[net].posts.filter(p => ds.includes(dayOf(p))) : N[net].posts;
-const NETS = ['instagram', 'tiktok', 'facebook', 'x'];
+const NETS = ['instagram', 'tiktok', 'facebook', 'x', 'linkedin'];
+const recap = net => net === 'linkedin' ? net : net + '-semaine';
 const xSum = (ds, i) => sum(ds, d => N.x.days[d][i]);
 const totals = (net, ds = dates) => {
   const n = N[net];
@@ -91,7 +92,8 @@ const ICON = {
   instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
   tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.9 3.8 4.4 4v3.2c-1.6 0-3.1-.5-4.4-1.4v6.3a5.9 5.9 0 1 1-5.9-5.9v3.3a2.7 2.7 0 1 0 2.7 2.7V3h3.2z"/></svg>',
   facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21h2.9z"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>'
+  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 9h3.7v11.6H3.6V9zm1.9-5.7a2.1 2.1 0 1 1 0 4.3 2.1 2.1 0 0 1 0-4.3zM9.6 9h3.5v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v6.3h-3.7V15c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.6V9z"/></svg>'
 };
 const ico = net => '<span class="ico ico-' + net + '" aria-hidden="true">' + ICON[net] + '</span>';
 const shot = p => p.img === '' ? '' : 'img/posts/' + (p.img || p.id) + '.jpg';
@@ -122,6 +124,7 @@ const MENU = [
   [ico('tiktok') + 'TikTok', [['tiktok-semaine', 'Récap semaine'], ['tiktok', 'Bibliothèque']]],
   [ico('facebook') + 'Facebook', [['facebook-semaine', 'Récap semaine'], ['facebook', 'Bibliothèque']]],
   ['x-semaine', ico('x') + 'X'],
+  ['linkedin', ico('linkedin') + 'LinkedIn'],
   ['lou-ana', 'Lou-Ana']
 ];
 function renderNav(page) {
@@ -191,7 +194,7 @@ const partnerCard = q => '<article class="pcard"><a class="pfan" href="#partenai
 
 function reseaux() {
   const T = Object.fromEntries(NETS.map(n => [n, totals(n)]));
-  main.innerHTML = hero('Vue d’ensemble', 'Les 20 derniers jours ', 'au jour le jour', 'Toutes les publications du club sur ses 4 réseaux, avec ce qui marche et ce qui ne marche pas.', ['4 matchs', period]) +
+  main.innerHTML = hero('Vue d’ensemble', 'Les 20 derniers jours ', 'au jour le jour', 'Toutes les publications du club sur ses 5 réseaux, avec ce qui marche et ce qui ne marche pas.', ['4 matchs', period]) +
     subnav('reseaux') +
     freshness('Relevé public · 24/12/2026', 'Aperçu construit avec les chiffres visibles par tout le monde. Une fois les comptes du club connectés, tout s’actualise chaque matin.') +
     section('Le bilan', bilan(BILAN.all) + '<p class="more-link"><a href="#types">Voir chaque type de post →</a></p>', 'en clair') +
@@ -201,7 +204,7 @@ function reseaux() {
     '<div id="home-posts"></div><div id="home-lab"></div>' +
     section('Victoire ou défaite', '<p class="muted">Likes Instagram du post qui annonce le score final.</p>' + bars(SCORES.map(([d, l, r, id]) => [l, IGP.find(p => p.id === id).likes, r + ' · ' + dShort(d)]), 'likes'), 'ça change tout') +
     section('À retenir', '<div class="takeaways">' + TAKE.map(([n, h, p, href]) => '<article><strong>' + n + '</strong><h3>' + h + '</h3><p>' + p + '</p><p style="margin-top:.7rem"><a href="#' + href + '">Voir le détail →</a></p></article>').join('') + '</div>', 'sur 20 jours') +
-    '<p class="muted">Sources : comptes publics officiels. Instagram, TikTok et X relevés le 24/12/2026, Facebook les 21, 22 et 24/12. Facebook ne montre en public que ses vidéos et quelques publications. Sur X, tous les posts sont comptés, mais seuls les plus likés ont une fiche.</p>';
+    '<p class="muted">Sources : comptes publics officiels. Instagram, TikTok, X et LinkedIn relevés le 24/12/2026, Facebook les 21, 22 et 24/12. Facebook ne montre en public que ses vidéos et quelques publications. Sur X, tous les posts sont comptés, mais seuls les plus likés ont une fiche.</p>';
 
   const drawCal = () => {
     $('#home-cal').innerHTML = calendar(HOME.net);
@@ -222,11 +225,11 @@ function reseaux() {
     const top = byInter(nets.flatMap(n => posts(n).map(p => ({net: n, p})))).slice(0, 5);
     const fol = sum(nets, n => N[n].followers);
     $('#home-lab').innerHTML = '<div class="grid kpis">' +
-        kpi('Publications', count(pubs), HOME.net === 'all' ? 'sur les 4 réseaux' : 'sur ' + netLabel(HOME.net), 4) +
+        kpi('Publications', count(pubs), HOME.net === 'all' ? 'sur les 5 réseaux' : 'sur ' + netLabel(HOME.net), 4) +
         kpi('Interactions', count(tot), 'likes, commentaires, partages', 3) +
         kpi('Likes et réactions', count(likes), fmt(likes / pubs) + ' par publication', 2) +
-        kpi('Abonnés', count(fol / 1000, 1, ' K'), HOME.net === 'all' ? 'cumulés sur les 4 comptes' : esc(N[HOME.net].handle), 1) + '</div>' +
-      section('Le poids', '<div class="format-donut"><div class="donut" style="--angle:' + (share * 3.6).toFixed(1) + 'deg"><strong>' + count(+share.toFixed(0), 0, ' %') + '</strong></div><div><span class="label">des interactions des 20 jours</span><h3>' + ico(lead) + N[lead].label + '</h3><p>' + fmt(T[lead].inter) + ' interactions sur ' + fmt(all) + '</p><a href="#' + lead + '-semaine">Voir le récap ' + N[lead].label + ' →</a></div></div>' +
+        kpi('Abonnés', count(fol / 1000, 1, ' K'), HOME.net === 'all' ? 'cumulés sur les 5 comptes' : esc(N[HOME.net].handle), 1) + '</div>' +
+      section('Le poids', '<div class="format-donut"><div class="donut" style="--angle:' + (share * 3.6).toFixed(1) + 'deg"><strong>' + count(+share.toFixed(share < 10 ? 1 : 0), share < 10 ? 1 : 0, ' %') + '</strong></div><div><span class="label">des interactions des 20 jours</span><h3>' + ico(lead) + N[lead].label + '</h3><p>' + fmt(T[lead].inter) + ' interactions sur ' + fmt(all) + '</p><a href="#' + recap(lead) + '">Voir le récap ' + N[lead].label + ' →</a></div></div>' +
         '<div class="controls">' + pickList('lab-metric', 'Indicateur', [['inter', 'Interactions'], ['posts', 'Publications'], ['followers', 'Abonnés'], ['eng', 'Engagement moyen par post']], LAB.metric) + '</div><div id="lab-bars"></div><p class="muted" id="lab-note"></p>', 'des réseaux') +
       section('Top 5', '<p class="muted">Classement par interactions. Clique sur un post pour ouvrir sa fiche.</p><div class="cards top5">' + top.map((o, i) => '<div class="place"><span class="medal">N° ' + (i + 1) + '</span>' + card(o.net, o.p, i) + '</div>').join('') + '</div>', 'des posts');
     const drawBars = () => {
@@ -238,7 +241,7 @@ function reseaux() {
     $('#lab-metric').onchange = e => { LAB.metric = e.target.value; drawBars(); };
     drawBars(); tilt($('#home-lab'));
   };
-  const setNet = net => { HOME.net = net; HOME.more = false; $('#home-net').value = net; drawCal(); drawPosts(); drawLab(); animate($('#home-lab')); };
+  const setNet = net => { HOME.net = net; HOME.more = false; if (!dayStat(net, HOME.day).n) HOME.day = [...dates].reverse().find(d => dayStat(net, d).n) || HOME.day; $('#home-net').value = net; drawCal(); drawPosts(); drawLab(); animate($('#home-lab')); };
   $('#home-net').onchange = e => setNet(e.target.value);
   drawCal(); drawPosts(); drawLab();
 }
@@ -419,6 +422,24 @@ function library(net) {
 }
 addEventListener('claude:export', e => { if (LIB.rows && $('#lib-cards')) e.detail.setRows('#lib-cards', LIB.rows); });
 
+/* ---------- LinkedIn : peu de posts, donc une seule page qui remonte à octobre ---------- */
+function linkedin() {
+  const n = N.linkedin, T = totals('linkedin'), P = [...n.posts, ...n.older], M = median(P.map(p => p.likes)), g = id => P.find(p => p.id === id);
+  const rank = [...P].sort((a, b) => b.likes - a.likes), face = g('li3'), logo = g('li6');
+  const duel = (p, tag, cls) => '<button type="button" class="duel-card ' + cls + '" data-post="linkedin:' + p.id + '"><img src="' + shot(p) + '" alt="" loading="lazy"><span><small>' + tag + '</small><strong>' + count(p.likes) + '</strong><em>réactions · ' + plural(p.comments, 'commentaire') + '</em><b>' + esc(p.title) + '</b></span></button>';
+  main.innerHTML = hero(ico('linkedin') + 'BCM · LinkedIn', 'Le réseau ', 'des partenaires', 'Ici, le club parle aux entreprises, aux élus et à ses futurs partenaires. La page publie peu, alors ce bilan remonte jusqu’au 21 octobre.', [fmt(n.followers) + ' abonnés', P.length + ' publications']) +
+    freshness('Relevé public · ' + n.retrieved, esc(n.note)) +
+    '<div class="grid kpis">' + kpi('Abonnés', count(n.followers), 'sur la page du club', 4) + kpi('Meilleur post', count(rank[0].likes), 'réactions, le ' + dShort(rank[0].date), 3) + kpi('Score habituel', count(M), 'réactions par post', 2) + kpi('Publications', count(T.posts), 'en 20 jours, ' + P.length + ' depuis le 21/10', 1) + '</div>' +
+    section('Le bilan', bilan(['Les grandes nouvelles : la nomination du directeur général (113 réactions, 6 commentaires) et la victoire à Strasbourg (72). Un post habituel en fait ' + fmt(M) + '.',
+      'Le rythme. ' + T.posts + ' posts en 20 jours, et aucun entre le 13 et le 21 décembre. Et depuis octobre, aucun post n’est consacré à un partenaire du club.',
+      'Un post par semaine, toujours avec un visage : un partenaire, un salarié, une action dans une école. C’est le réseau où une entreprise peut montrer qu’elle soutient le BCM.']), 'en clair') +
+    section('Un visage', '<div class="duel">' + duel(face, 'Avec un portrait', 'win') + '<i aria-hidden="true">VS</i>' + duel(logo, 'Avec le logo seul', '') + '</div><p>Deux annonces du club à cinq jours d’écart. Le sujet joue aussi, mais sur LinkedIn on réagit d’abord à une personne.</p>', 'ou un logo') +
+    section('Le classement', bars(rank.map(p => [p.title, p.likes, p.format + ' · ' + dShort(p.date)]), 'réactions'), 'des posts', 'Réactions par publication, depuis le 21 octobre') +
+    section('Trois idées', '<div class="ideas"><article><b>1</b><h3>Le partenaire du mois</h3><p>Une photo du dirigeant à Dewerdt et trois lignes sur ce qui le lie au club. Il partagera le post à son propre réseau.</p></article><article><b>2</b><h3>Les métiers du club</h3><p>Reprendre le portrait de Jonathan, l’intendant : 8 100 vues sur Facebook, absent de la page LinkedIn.</p></article><article><b>3</b><h3>Le BCM Citoyen</h3><p>La vidéo d’octobre est le post le plus republié de la page (4 fois). Un rendez-vous par mois suffirait.</p></article></div>', 'pour la page') +
+    section('Toutes', '<p class="muted">Clique sur un post pour ouvrir sa fiche.</p><div class="cards">' + P.map((p, i) => card('linkedin', p, i)).join('') + '</div>', 'les publications') +
+    '<p class="muted">Source : page publique ' + esc(n.handle) + ', relevé du ' + n.retrieved + '. Les publications d’autres comptes republiées par le club ne sont pas comptées.</p>';
+}
+
 /* ---------- Zoom : les contenus avec Lou-Ana ---------- */
 function zoom() {
   const rank = [...IGP].sort((a, b) => b.shares - a.shares).findIndex(p => p.id === 'Dgps7qdxjFJ') + 1;
@@ -437,7 +458,7 @@ function zoom() {
 /* ---------- Fiches en popup ---------- */
 const close = '<button type="button" data-close aria-label="Fermer">✕</button>';
 function openPost(net, id) {
-  const n = N[net], P = posts(net), p = P.find(x => x.id === id); if (!p) return;
+  const n = N[net], P = [...posts(net), ...(n.older || [])], p = P.find(x => x.id === id); if (!p) return;
   const ranked = [...P].sort((a, b) => expo(net, b) - expo(net, a)), rank = ranked.indexOf(p) + 1;
   const usual = median(P.map(x => expo(net, x))), diff = expo(net, p) / usual;
   const i = P.indexOf(p), q = p.partner && P5.find(x => x.id === p.partner);
@@ -501,7 +522,7 @@ const chunk = 'Gravelines <i>●</i> Dunkerque <i>●</i> Betclic Élite <i>●<
 $('footer').insertAdjacentHTML('beforeend', '<div class="fx-ticker" aria-hidden="true"><span>' + chunk + '</span><span>' + chunk + '</span></div>');
 
 /* ---------- Routeur ---------- */
-const views = {reseaux, types, partenaires, 'lou-ana': zoom, 'x-semaine': () => weekly('x')};
+const views = {reseaux, types, partenaires, linkedin, 'lou-ana': zoom, 'x-semaine': () => weekly('x')};
 ['instagram', 'tiktok', 'facebook'].forEach(net => { views[net + '-semaine'] = () => weekly(net); views[net] = () => library(net); });
 P5.forEach(q => { views['partenaire-' + q.id] = () => partenaire(q); });
 let active = '';

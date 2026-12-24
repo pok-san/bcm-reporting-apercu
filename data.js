@@ -165,6 +165,24 @@ window.BCM = {
         ['x9','2026-12-06 12:29','Photos de joueurs','Perfect night : la victoire en images',8,0,1,'Dgmvqo-kTMs'],
         ['x10','2026-12-05 21:03','Résultats','Score final : victoire face à Chalon',19,3,4,'DglGBXJRdfX']
       ].map(([id,date,type,title,likes,comments,shares,img]) => ({id,date,format:'Post',type,title,likes,comments,shares,img,url:'https://x.com/BCMBasket'}))
+    },
+    /* LinkedIn : page publique relevée le 24/12/2026. posts = 20 jours du reporting ; older = depuis octobre, montrés sur la page LinkedIn
+       (la page publie peu). Les publications d'autres comptes republiées par le club ne sont pas comptées. */
+    linkedin: {
+      label: 'LinkedIn', handle: 'BCM Gravelines Dunkerque', followers: 4049, url: 'https://www.linkedin.com/company/bcm-gravelines-dunkerque/', retrieved: '24/12/2026',
+      exposure: ['likes', 'Réactions', 'réactions'],
+      note: 'Chiffres visibles sur la page du club. Les vues, les clics et les abonnés gagnés arrivent avec l’accès à la page.',
+      ...(l => ({posts: l.filter(p => p.date >= '2026-12-04'), older: l.filter(p => p.date < '2026-12-04')}))([
+        ['li0','7541065836610883584','2026-12-22 10:03','Carrousel','Vie du club','La magie de Noël à Dewerdt face à Cholet',25,0,1],
+        ['li1','7537594630276706304','2026-12-12 20:10','Photo','Résultats','On enchaîne : victoire à Strasbourg',72,1,3],
+        ['li2','7535965925188108289','2026-12-08 08:18','Vidéo','Vie du club','Dans les coulisses de Handirect du Stade',25,0,1],
+        ['li3','7533814749545824257','2026-12-02 09:50','Photo','Équipe & staff','Reynald Berghe nommé Directeur Général',113,6,1],
+        ['li4','7533131581369126913','2026-11-30 12:35','Carrousel','Coulisses & défis','Back to work : retour à l’entraînement',15,0,0],
+        ['li5','7532005030842007552','2026-11-27 09:58','Carrousel','Vie du club','Au-delà du score : le sport fait gagner le territoire',19,0,0],
+        ['li6','7531995616537772032','2026-11-27 09:21','Photo','Équipe & staff','Dominique Roinard poursuit l’aventure',13,0,1],
+        ['li7','7528071065672208384','2026-11-16 13:26','Vidéo','Résultats','Revivez la première victoire en vidéo',29,1,2],
+        ['li8','7518659611877449729','2026-10-21 14:09','Vidéo','Vie du club','BCM Citoyen : notre engagement va au-delà du parquet',30,1,4]
+      ].map(([id,urn,date,format,type,title,likes,comments,shares]) => ({id,date,format,type,title,likes,comments,shares,url:'https://www.linkedin.com/feed/update/urn:li:activity:'+urn+'/'})))
     }
   },
   /* Marques repérées sur les publications Instagram du 4 au 23 décembre. */
